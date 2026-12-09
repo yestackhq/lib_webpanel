@@ -1,0 +1,23 @@
+This file is part of lib_webpanel,
+a web app panel with a JavaScript bridge for Desktop App Toolkit apps.
+
+Copyright (c) 2026 YE Stack.
+
+lib_webpanel is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+It is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+In addition, as a special exception, the copyright holders give permission
+to link the code of portions of this program with the OpenSSL library.
+
+lib_webpanel builds on the Desktop App Toolkit (lib_webview, lib_ui,
+lib_base) by the Telegram Desktop Authors, under the same license:
+https://github.com/desktop-app/legal/blob/master/LEGAL
+
+Full license: https://github.com/yestackhq/lib_webpanel/blob/main/LICENSE

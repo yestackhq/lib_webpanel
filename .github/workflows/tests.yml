@@ -1,0 +1,18 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt
+        run: sudo apt-get update && sudo apt-get install -y qt6-base-dev cmake ninja-build
+      - name: Build
+        run: cmake -S tests -B build/tests -G Ninja && cmake --build build/tests
+      - name: Test
+        run: QT_QPA_PLATFORM=offscreen ctest --test-dir build/tests --output-on-failure
