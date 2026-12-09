@@ -188,6 +188,12 @@ void Panel::setGeometry(QRect geometry) {
 	_wrap->raise();
 }
 
+void Panel::navigate(const QUrl &url) {
+	if (_webview && inPanel(url)) {
+		_webview->navigate(url.toString());
+	}
+}
+
 void Panel::focus() {
 	if (_webview) {
 		_webview->focus();

@@ -69,6 +69,10 @@ public:
 	void setGeometry(QRect geometry);
 	void focus();
 
+	// Loads `url` in the panel. Ignored unless it may be shown there (the
+	// page's origin, or one of `inPanelOrigins`).
+	void navigate(const QUrl &url);
+
 	// Sends an event to the page's on() listeners. Dropped before the first
 	// page has loaded: send your state from the `loaded` callback.
 	void send(const QString &event, const QJsonValue &payload);
