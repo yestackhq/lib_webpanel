@@ -105,8 +105,10 @@ Object.defineProperty(window, '__webPanelEmit', {
 	return result;
 }
 
-std::optional<BridgeCall> ParseBridgeCall(const QByteArray &message) {
-	if (message.size() > kMaxBridgeMessageBytes) {
+std::optional<BridgeCall> ParseBridgeCall(
+		const QByteArray &message,
+		int maxBytes) {
+	if (message.size() > maxBytes) {
 		return std::nullopt;
 	}
 	auto error = QJsonParseError();

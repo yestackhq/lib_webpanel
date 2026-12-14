@@ -50,7 +50,10 @@ struct PanelArgs {
 	PanelText text;
 
 	Fn<void(BridgeCall)> bridgeCall; // Only calls from in-panel origins.
+	// Larger calls are dropped. Raise it for a page that sends files.
+	int maxBridgeMessageBytes = kMaxBridgeMessageBytes;
 	Fn<void()> loaded; // Each time a page finished loading.
+	Fn<void()> failed; // Each time the first page failed to load.
 	Fn<void(QUrl)> openExternal;
 };
 
@@ -73,6 +76,10 @@ public:
 	// page's origin, or one of `inPanelOrigins`).
 	void navigate(const QUrl &url);
 
+	// Reloads the page in place. From the error page, or from a page on
+	// another origin (a sign-in page that went nowhere), loads `url` again.
+	void reload();
+
 	// Sends an event to the page's on() listeners. Dropped before the first
 	// page has loaded: send your state from the `loaded` callback.
 	void send(const QString &event, const QJsonValue &payload);
@@ -86,8 +93,10 @@ private:
 	const PanelArgs _args;
 	base::unique_qptr<Ui::RpWidget> _wrap;
 	std::unique_ptr<Webview::Window> _webview;
+	QUrl _currentUrl;
 	bool _loadedOnce = false;
 	bool _retrying = false;
+	bool _showingError = false;
 
 };
 

@@ -44,7 +44,8 @@ inline constexpr auto kMaxBridgeMessageBytes = 64 * 1024;
 
 // A message the page posted, or nullopt if it isn't a bridge call.
 [[nodiscard]] std::optional<BridgeCall> ParseBridgeCall(
-	const QByteArray &message);
+	const QByteArray &message,
+	int maxBytes = kMaxBridgeMessageBytes);
 
 // Script that delivers one event to the page's on() listeners.
 [[nodiscard]] QByteArray EmitScript(

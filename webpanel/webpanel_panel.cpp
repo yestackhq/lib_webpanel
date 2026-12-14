@@ -103,6 +103,11 @@ void Panel::create() {
 		}
 	}, _wrap->lifetime());
 
+	raw->navigationHistoryState(
+	) | rpl::on_next([=](const Webview::NavigationHistoryState &state) {
+		_currentUrl = QUrl(QString::fromStdString(state.url));
+	}, _wrap->lifetime());
+
 	raw->setMessageHandler(Fn<void(Webview::Message)>([=](
 			Webview::Message message) {
 		handleMessage(
@@ -132,10 +137,14 @@ void Panel::create() {
 		} else if (!success) {
 			if (!_loadedOnce) {
 				showLoadError();
+				if (_args.failed) {
+					_args.failed();
+				}
 			}
 			return;
 		}
 		_loadedOnce = true;
+		_showingError = false;
 		if (_args.loaded) {
 			_args.loaded();
 		}
@@ -162,7 +171,9 @@ void Panel::handleMessage(const std::string &text, const QUrl &source) {
 	if (!inPanel(source)) {
 		return;
 	}
-	auto call = ParseBridgeCall(QByteArray::fromStdString(text));
+	auto call = ParseBridgeCall(
+		QByteArray::fromStdString(text),
+		_args.maxBridgeMessageBytes);
 	if (call && _args.bridgeCall) {
 		_args.bridgeCall(std::move(*call));
 	}
@@ -173,6 +184,7 @@ void Panel::showLoadError() {
 		return;
 	}
 	_retrying = true;
+	_showingError = true;
 	_webview->loadHtml(
 		LoadErrorHtml(_args.url, _args.background, _args.text),
 		_args.url.toString());
@@ -191,6 +203,16 @@ void Panel::setGeometry(QRect geometry) {
 void Panel::navigate(const QUrl &url) {
 	if (_webview && inPanel(url)) {
 		_webview->navigate(url.toString());
+	}
+}
+
+void Panel::reload() {
+	if (!_webview) {
+		return;
+	} else if (_showingError || !SameOrigin(_currentUrl, _args.url)) {
+		_webview->navigate(_args.url.toString());
+	} else {
+		_webview->reload();
 	}
 }
 
